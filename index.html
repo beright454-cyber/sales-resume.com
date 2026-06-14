@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subrata Mondal | Sales Expert</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+<style>
+:root {
+    --text-main: #ffffff;
+    --text-muted: #e2e8f0;
+    --card-bg: rgba(20, 20, 30, 0.5);
+    --card-border: rgba(255, 255, 255, 0.1);
+    
+    /* Theme Colors */
+    --neon-accent1: #00f2fe;
+    --neon-accent2: #4facfe;
+    --neon-accent3: #f093fb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #05050a;
+    padding: 80px 20px 40px;
+}
+
+/* ========================================================
+   DARK AURORA BACKGROUND THEME
+   ======================================================== */
+.aurora-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -2;
+    overflow: hidden;
+    background: #05050a;
+}
+
+.aurora-blob {
+    position: absolute;
+    filter: blur(80px);
+    border-radius: 50%;
+    animation: drift 20s infinite alternate ease-in-out;
+    opacity: 0.6;
+}
+
+.blob1 { width: 600px; height: 600px; background: var(--neon-accent1); top: -10%; left: -10%; animation-duration: 25s; }
+.blob2 { width: 500px; height: 500px; background: var(--neon-accent3); bottom: -20%; right: -10%; animation-duration: 20s; animation-delay: -5s; }
+.blob3 { width: 400px; height: 400px; background: var(--neon-accent2); top: 40%; left: 40%; animation-duration: 30s; opacity: 0.4; }
+
+@keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(100px, 50px) scale(1.2); }
+}
+
+/* Grid overlay for texture */
+.grid-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -1;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+/* --- TOP CORNER CONTROLS --- */
+.top-controls {
+    position: fixed;
+    top: 20px;
+    width: 100%;
+    left: 0;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.top-btn {
+    pointer-events: auto;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.top-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+    border-color: var(--neon-accent1);
+    box-shadow: 0 5px 20px rgba(0, 242, 254, 0.3);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* --- HEADER SECTION --- */
+.header {
+    text-align: center;
+    padding: 50px 20px;
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 30px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    transform-style: preserve-3d;
+}
+
+.header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #fff, var(--neon-accent1), var(--neon-accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transform: translateZ(50px);
+}
+
+.header h2 {
+    font-size: 1.6rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-bottom: 30px;
+    transform: translateZ(40px);
+}
+
+/* --- CONTACT BUTTONS --- */
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    transform: translateZ(60px);
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: rgba(255,255,255,0.05);
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: rgba(255,255,255,0.15);
+    border-color: var(--neon-accent1);
+    box-shadow: 0 10px 20px rgba(0, 242, 254, 0.2);
+}
+
+.btn i { color: var(--neon-accent1); font-size: 1.3rem; }
+
+/* --- 3D CARDS LAYOUT --- */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+@media(max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .header h1 { font-size: 2.5rem; }
+    .top-controls { padding: 0 15px; }
+    .top-btn { padding: 8px 15px; font-size: 0.9rem; }
+}
+
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    transform-style: preserve-3d;
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.card:hover {
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    border-color: rgba(255,255,255,0.3);
+}
+
+.card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transform: translateZ(40px);
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+    color: var(--neon-accent1);
+}
+
+.card p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    transform: translateZ(20px);
+}
+
+/* --- SMALL INDIVIDUAL SKILL CARDS --- */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.skill-pill {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 15px 25px;
+    border-radius: 15px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    backdrop-filter: blur(10px);
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-pill:hover {
+    transform: translateY(-8px) scale(1.05) translateZ(30px) !important;
+    background: rgba(255,255,255,0.1);
+    border-color: var(--neon-accent3);
+    box-shadow: 0 10px 20px rgba(240, 147, 251, 0.3);
+}
+
+.skill-pill i { color: var(--neon-accent3); }
+
+/* --- LANGUAGE PILLS --- */
+.lang-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+    transform: translateZ(30px);
+}
+
+.lang-pill {
+    background: linear-gradient(45deg, rgba(0, 242, 254, 0.1), rgba(79, 172, 254, 0.1));
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: 1px solid var(--neon-accent2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.lang-pill:hover {
+    background: var(--neon-accent2);
+    color: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+}
+
+/* ========================================================
+   PRINT / DOWNLOAD STYLES - FORCED COLORFUL PDF
+   ======================================================== */
+@media print {
+    @page { margin: 1cm; }
+    
+    body { 
+        background-color: #05050a !important; 
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 0 !important;
+    }
+    
+    /* Hide non-printable elements */
+    .top-controls, .aurora-bg, .grid-overlay { 
+        display: none !important; 
+    }
+    
+    /* Disable 3D transforms to prevent printing glitches */
+    .header, .card, .skill-pill, .contact-links, .lang-container, h1, h2, h3, p, div, span {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
+    .container { gap: 20px !important; }
+
+    /* Force background colors on cards */
+    .header, .card {
+        background: rgba(30, 30, 45, 0.9) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+    }
+    
+    .skill-pill {
+        background: rgba(0, 0, 0, 0.6) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    }
+    
+    .lang-pill {
+        background: rgba(0, 242, 254, 0.2) !important;
+        border: 1px solid #4facfe !important;
+    }
+
+    .btn {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    }
+
+    /* Force gradient text */
+    h1 {
+        background: none !important;
+        color: #00f2fe !important; /* Fallback flat color if gradient fails in PDF */
+        -webkit-text-fill-color: #00f2fe !important;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="aurora-bg">
+    <div class="aurora-blob blob1"></div>
+    <div class="aurora-blob blob2"></div>
+    <div class="aurora-blob blob3"></div>
+</div>
+<div class="grid-overlay"></div>
+
+<div class="top-controls">
+    <button class="top-btn" onclick="window.print()">
+        <i class="ph ph-download-simple"></i> <span data-i18n="btn_dl">Download Resume</span>
+    </button>
+    <button class="top-btn" onclick="toggleLang()">
+        <i class="ph ph-translate"></i> <span id="lang-indicator">EN / PL</span>
+    </button>
+</div>
+
+<div class="container">
+
+    <header class="header" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+        <h1 data-i18n="name">Subrata Mondal</h1>
+        <h2 data-i18n="title">Sales Expert | Dubai, Qatar</h2>
+        
+        <div class="contact-links">
+            <a href="tel:+48510820441" class="btn">
+                <i class="ph ph-phone-call"></i> 510 820 441
+            </a>
+            <a href="mailto:bright454@gmail.com" class="btn">
+                <i class="ph ph-envelope-simple"></i> <span data-i18n="btn_email">Email Me</span>
+            </a>
+            <a href="https://wa.me/48510820441" target="_blank" class="btn">
+                <i class="ph ph-whatsapp-logo"></i> WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <section class="card" data-tilt data-tilt-max="2" data-tilt-glare="true" data-tilt-max-glare="0.1">
+        <h3 class="card-title"><i class="ph ph-user-circle"></i> <span data-i18n="sec_summary">Professional Summary</span></h3>
+        <p data-i18n="txt_summary">
+            A skilled and highly versatile salesman with approximately four years of experience in the competitive Middle Eastern markets, specifically in Dubai's Dragon Mart and Qatar's China Mall. Proficient in sales and customer service for wallpaper, carpets, paintings, and large playground equipment. Adept at building strong client relationships, taking precise measurements, overseeing installations, and ensuring flawless delivery logistics. Fluent communication to ensure seamless business operations across multicultural markets.
+        </p>
+    </section>
+
+    <section>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 2rem; text-align: center; margin-bottom: 20px; color: var(--neon-accent3);" data-i18n="sec_skills">Core Skills</h3>
+        <div class="skills-container">
+            <div class="skill-pill" data-tilt data-tilt-max="15"><i class="ph ph-users"></i> <span data-i18n="skill_1">CRM & Client Relations</span></div>
+            <div class="skill-pill" data-tilt data-tilt-max="15"><i class="ph ph-target"></i> <span data-i18n="skill_2">Needs & Taste Assessment</span></div>
+            <div class="skill-pill" data-tilt data-tilt-max="15"><i class="ph ph-ruler"></i> <span data-i18n="skill_3">Measurement & Installation</span></div>
+            <div class="skill-pill" data-tilt data-tilt-max="15"><i class="ph ph-truck"></i> <span data-i18n="skill_4">Delivery & Logistics</span></div>
+            <div class="skill-pill" data-tilt data-tilt-max="15"><i class="ph ph-chats"></i> <span data-i18n="skill_5">Multilingual Communication</span></div>
+        </div>
+    </section>
+
+    <div class="grid-2">
+        <div class="card" data-tilt data-tilt-max="4" data-tilt-glare="true" data-tilt-max-glare="0.1">
+            <h3 class="card-title"><i class="ph ph-buildings"></i> <span data-i18n="sec_dubai">Dubai Experience</span></h3>
+            <h4 style="transform: translateZ(30px); margin-bottom: 10px; font-size: 1.2rem; color: var(--text-muted);" data-i18n="role_dubai">Sales Specialist | Dragon Mart</h4>
+            <p data-i18n="txt_dubai">
+                Managed product displays, closed sales, visited clients for on-site measurements, installed playground equipment, and ensured timely deliveries across the region.
+            </p>
+        </div>
+
+        <div class="card" data-tilt data-tilt-max="4" data-tilt-glare="true" data-tilt-max-glare="0.1">
+            <h3 class="card-title"><i class="ph ph-map-pin"></i> <span data-i18n="sec_qatar">Qatar Experience</span></h3>
+            <h4 style="transform: translateZ(30px); margin-bottom: 10px; font-size: 1.2rem; color: var(--text-muted);" data-i18n="role_qatar">Sales Specialist | China Mall</h4>
+            <p data-i18n="txt_qatar">
+                Provided expert advice on wallpaper, paint, and playground equipment to a diverse international clientele, maintaining high standards of customer satisfaction.
+            </p>
+        </div>
+        
+        <div class="card" style="grid-column: 1 / -1;" data-tilt data-tilt-max="2" data-tilt-glare="true" data-tilt-max-glare="0.1">
+            <h3 class="card-title"><i class="ph ph-translate"></i> <span data-i18n="sec_lang">Languages</span></h3>
+            <p data-i18n="txt_lang" style="margin-bottom: 10px;">Fluent communication to ensure seamless business operations across multicultural markets.</p>
+            
+            <div class="lang-container">
+                <span class="lang-pill"><i class="ph ph-check-circle"></i> <span data-i18n="lang_en">English</span></span>
+                <span class="lang-pill"><i class="ph ph-check-circle"></i> <span data-i18n="lang_ar">Arabic</span></span>
+                <span class="lang-pill"><i class="ph ph-check-circle"></i> <span data-i18n="lang_pl">Polish</span></span>
+                <span class="lang-pill"><i class="ph ph-check-circle"></i> <span data-i18n="lang_bn">Bangla</span></span>
+                <span class="lang-pill"><i class="ph ph-check-circle"></i> <span data-i18n="lang_hi">Hindi</span></span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+<script>
+    const translations = {
+        "en": {
+            "btn_dl": "Download Resume",
+            "name": "Subrata Mondal",
+            "title": "Sales Expert | Dubai, Qatar",
+            "btn_email": "Email Me",
+            "sec_summary": "Professional Summary",
+            "txt_summary": "A skilled and highly versatile salesman with approximately four years of experience in the competitive Middle Eastern markets, specifically in Dubai's Dragon Mart and Qatar's China Mall. Proficient in sales and customer service for wallpaper, carpets, paintings, and large playground equipment. Adept at building strong client relationships, taking precise measurements, overseeing installations, and ensuring flawless delivery logistics. Fluent communication to ensure seamless business operations across multicultural markets.",
+            "sec_skills": "Core Skills",
+            "skill_1": "CRM & Client Relations",
+            "skill_2": "Needs & Taste Assessment",
+            "skill_3": "Measurement & Installation",
+            "skill_4": "Delivery & Logistics",
+            "skill_5": "Multilingual Communication",
+            "sec_dubai": "Dubai Experience",
+            "role_dubai": "Sales Specialist | Dragon Mart",
+            "txt_dubai": "Managed product displays, closed sales, visited clients for on-site measurements, installed playground equipment, and ensured timely deliveries across the region.",
+            "sec_qatar": "Qatar Experience",
+            "role_qatar": "Sales Specialist | China Mall",
+            "txt_qatar": "Provided expert advice on wallpaper, paint, and playground equipment to a diverse international clientele, maintaining high standards of customer satisfaction.",
+            "sec_lang": "Languages",
+            "txt_lang": "Fluent communication to ensure seamless business operations across multicultural markets.",
+            "lang_en": "English",
+            "lang_ar": "Arabic",
+            "lang_pl": "Polish",
+            "lang_bn": "Bangla",
+            "lang_hi": "Hindi"
+        },
+        "pl": {
+            "btn_dl": "Pobierz CV",
+            "name": "Subrata Mondal",
+            "title": "Ekspert ds. Sprzedaży | Dubaj, Katar",
+            "btn_email": "Napisz do mnie",
+            "sec_summary": "Podsumowanie Zawodowe",
+            "txt_summary": "Wykwalifikowany i wszechstronny sprzedawca z około czteroletnim doświadczeniem na konkurencyjnych rynkach Bliskiego Wschodu, w szczególności w Dragon Mart w Dubaju i China Mall w Katarze. Biegły w sprzedaży i obsłudze klienta w branży tapet, dywanów, obrazów i dużego sprzętu na place zabaw. Biegły w budowaniu silnych relacji z klientami, dokonywaniu precyzyjnych pomiarów, nadzorowaniu instalacji i zapewnianiu bezbłędnej logistyki dostaw.",
+            "sec_skills": "Kluczowe Umiejętności",
+            "skill_1": "CRM i Relacje z Klientami",
+            "skill_2": "Ocena Potrzeb i Gustu",
+            "skill_3": "Pomiary i Instalacja",
+            "skill_4": "Dostawy i Logistyka",
+            "skill_5": "Komunikacja Wielojęzyczna",
+            "sec_dubai": "Doświadczenie - Dubaj",
+            "role_dubai": "Specjalista ds. Sprzedaży | Dragon Mart",
+            "txt_dubai": "Zarządzanie ekspozycją produktów, finalizacja sprzedaży, wizyty u klientów w celu dokonywania pomiarów na miejscu, instalacja sprzętu na place zabaw oraz zapewnienie terminowych dostaw w całym regionie.",
+            "sec_qatar": "Doświadczenie - Katar",
+            "role_qatar": "Specjalista ds. Sprzedaży | China Mall",
+            "txt_qatar": "Zapewnienie fachowych porad w zakresie tapet, farb i sprzętu na place zabaw dla zróżnicowanej międzynarodowej klienteli, utrzymując wysokie standardy zadowolenia klienta.",
+            "sec_lang": "Języki",
+            "txt_lang": "Biegła komunikacja zapewniająca płynne operacje biznesowe na wielokulturowych rynkach.",
+            "lang_en": "Angielski",
+            "lang_ar": "Arabski",
+            "lang_pl": "Polski",
+            "lang_bn": "Bengalski",
+            "lang_hi": "Hindi"
+        }
+    };
+
+    let currentLang = "en";
+
+    function toggleLang() {
+        // Toggle language state
+        currentLang = currentLang === "en" ? "pl" : "en";
+        
+        // Update indicator
+        document.getElementById('lang-indicator').innerText = currentLang === "en" ? "PL / EN" : "EN / PL";
+
+        // Update all translated elements
+        const elements = document.querySelectorAll('[data-i18n]');
+        elements.forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[currentLang][key]) {
+                el.innerHTML = translations[currentLang][key];
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
